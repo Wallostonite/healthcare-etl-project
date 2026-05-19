@@ -1,0 +1,27 @@
+pipeline:
+  name: medcore-healthcare-etl
+  version: "1.0"
+
+paths:
+  raw_data: data/raw/raw-data.csv
+  processed_data: data/processed/processed-data.csv
+  baseline_stats: data/baseline/baseline_stats.json
+  log_file: logs/pipeline.log
+
+validation:
+  drop_invalid: false          # healthcare: repair don't drop
+  max_recovery_rate_pct: 100.0
+  min_outstanding_balance: 0.0
+
+transformation:
+  fill_city_nulls: "Unknown"
+  fill_billing_nulls_strategy: median   # for num_bills, lifetime_billed, recovery_rate_pct
+  fill_payment_nulls: 0.0               # for paid_by_patient, paid_by_insurance, outstanding_balance
+  dedup_column: email                   # deduplicate on email, keep first
+  derived_columns:
+    age_from_dob: true
+    bill_collection_rate: true
+
+logging:
+  level: INFO
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"

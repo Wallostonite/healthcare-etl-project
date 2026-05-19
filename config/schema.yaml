@@ -1,0 +1,65 @@
+columns:
+  patient_id:
+    type: int
+    required: true
+  first_name:
+    type: str
+    required: true
+  last_name:
+    type: str
+    required: true
+  email:
+    type: str
+    required: true
+  phone:
+    type: str
+    required: false
+  date_of_birth:
+    type: date
+    required: true
+  gender:
+    type: str
+    required: true
+  city:
+    type: str
+    required: false
+  insurance_type:
+    type: str
+    required: true
+  registered_at:
+    type: date
+    required: true
+  num_bills:
+    type: float
+    required: false
+    min: 0.0
+  lifetime_billed:
+    type: float
+    required: false
+    min: 0.0
+  paid_by_patient:
+    type: float
+    required: false
+    min: 0.0
+  paid_by_insurance:
+    type: float
+    required: false
+    min: 0.0
+  recovery_rate_pct:
+    type: float
+    required: false
+    min: 0.0
+    max: 100.0
+  outstanding_balance:
+    type: float
+    required: false
+    min: 0.0
+  last_claim_date:
+    type: date
+    required: false
+  source_schema:
+    type: str
+    required: true
+  extracted_date:
+    type: date
+    required: true
